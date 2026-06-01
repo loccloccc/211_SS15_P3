@@ -1,0 +1,18 @@
+## Phần 1 - Phân tích logic
+
+Khi truy cập `/products` mà không cần đăng nhập và vẫn xem được danh sách sản phẩm là do **ứng dụng chưa tích hợp Spring Security** (không có dependency `spring-boot-starter-security`).
+
+Trong Spring Boot, nếu không thêm Spring Security thì:
+
+* Tất cả các endpoint trong `@RestController` đều được **public mặc định**
+* Request đi thẳng từ client → DispatcherServlet → Controller
+* Không có bước **Authentication (xác thực)** hay **Authorization (phân quyền)** nào được áp dụng
+
+Vì vậy:
+
+* `/products` không bị kiểm soát → trả dữ liệu ngay lập tức
+* `/` cũng tương tự, chỉ là endpoint public bình thường
+ Nguyên nhân gốc rễ là:
+**Hệ thống chưa có lớp Security Filter Chain để chặn và kiểm tra quyền truy cập**, nên Spring Boot hoạt động như một REST API “mở”, không bảo mật.
+
+Tóm lại: không phải lỗi code controller, mà là **thiếu Spring Security nên mọi endpoint đều public**.
